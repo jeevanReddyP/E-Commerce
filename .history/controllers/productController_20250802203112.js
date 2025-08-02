@@ -1,0 +1,11 @@
+const Product=require("../Models/productModels")
+
+exports.creatProduct=async(req,res)=>{
+    try {
+        const product=new Product(req.body);
+        await product.save();
+        res.json(product)
+    } catch (error) {
+        res.status(500)
+    }
+}
